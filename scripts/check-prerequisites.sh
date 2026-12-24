@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ORG="${1:-}"
-[ -n "$ORG" ] || { echo "usage: $0 ORG" >&2; exit 2; }
+[[ -n "$ORG" ]] || { echo "usage: $0 ORG" >&2; exit 2; }
 
 fail=0
 need() {
@@ -22,7 +22,7 @@ if command -v gh >/dev/null 2>&1; then
     echo "MISSING gh login (run: gh auth login --scopes repo,admin:org)"; fail=1
   fi
   if role=$(gh api "user/memberships/orgs/$ORG" --jq '.role' 2>/dev/null); then
-    if [ "$role" = "admin" ]; then echo "ok    you are an owner of $ORG"
+    if [[ "$role" = "admin" ]]; then echo "ok    you are an owner of $ORG"
     else echo "WARN  your role in $ORG is '$role'; owner is needed for most settings"; fi
   else
     echo "MISSING membership of $ORG (create the organization in the GitHub UI first)"; fail=1

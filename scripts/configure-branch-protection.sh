@@ -24,7 +24,7 @@ body=$(jq -n --argjson n "$APPROVALS" '{
   ]
 }')
 
-if [ "${DRY_RUN:-0}" = 1 ]; then
+if [[ "${DRY_RUN:-0}" = 1 ]]; then
   echo "[dry-run] POST repos/$ORG/$REPO/rulesets"; echo "$body"; exit 0
 fi
 

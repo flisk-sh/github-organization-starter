@@ -6,11 +6,11 @@ set -euo pipefail
 
 ORG="${1:-}"
 FIRST="${2:-first-repo}"
-[ -n "$ORG" ] || { echo "usage: $0 ORG [FIRST_REPO]" >&2; exit 2; }
+[[ -n "$ORG" ]] || { echo "usage: $0 ORG [FIRST_REPO]" >&2; exit 2; }
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DRY="${DRY_RUN:-0}"
-run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else "$@"; fi; }
+run() { if [[ "$DRY" = 1 ]]; then echo "[dry-run] $*"; else "$@"; fi; }
 
 exists() { gh repo view "$ORG/$1" >/dev/null 2>&1; }
 
@@ -21,7 +21,7 @@ else
     --description "Organization-wide community health files and profile"
 fi
 
-if [ "$DRY" != 1 ]; then
+if [[ "$DRY" != 1 ]]; then
   work="$(mktemp -d)"
   trap 'rm -rf "$work"' EXIT
   gh repo clone "$ORG/.github" "$work/gh" -- --quiet
